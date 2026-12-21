@@ -12,14 +12,14 @@ static void game_init(const api_t *a)
 	for (uint32_t *p = &__bss_start; p < &__bss_end; p++) *p = 0;
 
 	api = a;
-	api->engine_log("hi from the game");
+	api->engine_log("hi from the game\n");
 }
 
 static void game_update()
 {
 	frame++;
 	if (frame % 60 == 0)
-		api->engine_log("tick");
+		api->engine_log("tick\n");
 }
 
 // Keep this, this is so it knows it's a game.
