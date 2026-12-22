@@ -25,7 +25,7 @@ static void game_update()
 // Keep this, this is so it knows it's a game.
 __attribute__((section(".header"), used))
 const game_header_t header = {
-	.magic = GAME_MAGIC,
+	.signature = GAME_SIGNATURE,
 	.init = game_init,		// the init function
 	.update = game_update	// the update function
 };
