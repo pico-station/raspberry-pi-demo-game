@@ -30,7 +30,7 @@ SECTIONS
         __bss_end = .;
     } > RAM
 
-    /*  Don't include */
+    /* Not included in bin */
     /DISCARD/ : {
         *(.ARM.exidx*)
         *(.ARM.extab*)

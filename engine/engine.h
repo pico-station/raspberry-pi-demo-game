@@ -16,7 +16,7 @@
 
 #define ENGINE_TICK_MILLISECONDS    33              /* fixed: about 30 updates per second */
 #define GAME_BASE                   0x20040000u     // ram begins at 0x20000000, the extra 0x40000 offset is hex for 256KB
-#define GAME_SIGNATURE                  0x454D4147u     // bytes in the file read "GAME"
+#define GAME_SIGNATURE              0x454D4147u     // bytes in the file read "GAME"
 
 typedef struct {
     #define ENGINE(return_type, name, args) \
