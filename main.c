@@ -1,15 +1,20 @@
 #include <stdint.h>
 #include "engine/engine.h"
 
-extern uint32_t __bss_start, __bss_end;
+#ifndef BUILD_PC
+	extern uint32_t __bss_start, __bss_end;
+#endif
 
 static const api_t *api;
 static uint32_t frame;
 
 static void game_init(const api_t *a)
 {
-	// keep this, it clears RAM so variables init as 0.
-	for (uint32_t *p = &__bss_start; p < &__bss_end; p++) *p = 0;
+	// OS does this already
+	#ifndef BUILD_PC
+		// keep this, it clears RAM so variables init as 0.
+		for (uint32_t *p = &__bss_start; p < &__bss_end; p++) *p = 0;
+	#endif
 
 	api = a;
 	api->engine_log("hi from the game\n");

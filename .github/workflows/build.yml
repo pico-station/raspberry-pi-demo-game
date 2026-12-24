@@ -1,0 +1,44 @@
+on:
+  push:
+    branches: [master]
+
+jobs:
+  pico:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build
+      - run: cp build/game.bin demo_pico.bin
+      - uses: actions/upload-artifact@v7
+        with: { name: demo-pico, path: demo_pico.bin }
+
+  pc:
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, file: game.so, out: demo_linux.so, name: linux }
+          - { os: windows-latest, file: game.dll, out: demo_windows.dll, name: windows }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - run: cmake -S . -B build -G Ninja -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release -DBUILD_PC=ON
+      - run: cmake --build build
+      - run: cp build/${{ matrix.file }} ${{ matrix.out }}
+      - uses: actions/upload-artifact@v7
+        with: { name: "demo-${{ matrix.name }}", path: "${{ matrix.out }}" }
+
+  release:
+    needs: [pico, pc]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { path: dist, merge-multiple: true }
+      - run: gh release create "build-$GITHUB_RUN_NUMBER" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
