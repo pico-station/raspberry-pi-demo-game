@@ -52,7 +52,7 @@ static void game_init(const api_t *a)
 	api->register_button_callback(BUTTON_PRESSED, BUTTON_A, on_down);
 
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_UP, joyup_on_down);
-	api->register_joystick_callback(JOYSTICK_RELEASED, JOYSTICK_UP, joyup_on_down);
+	api->register_joystick_callback(JOYSTICK_RELEASED, JOYSTICK_UP, joyup_on_up);
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_DOWN, joydown_on_down);
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_RIGHT, joyright_on_down);
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_LEFT, joyleft_on_down);
