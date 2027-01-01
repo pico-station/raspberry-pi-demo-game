@@ -7,7 +7,7 @@
 
 static const api_t *api;
 static uint32_t frame;
-static constexpr char name[4] = "Demo";
+static const char name[5] = "Demo";
 
 void on_hold(void) {
     api->engine_log("You are holding the button!\n");
