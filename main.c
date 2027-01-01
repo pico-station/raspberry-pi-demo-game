@@ -7,6 +7,7 @@
 
 static const api_t *api;
 static uint32_t frame;
+static constexpr char name[4] = "Demo";
 
 void on_hold(void) {
     api->engine_log("You are holding the button!\n");
@@ -61,14 +62,18 @@ static void game_init(const api_t *a)
 static void game_update()
 {
 	frame++;
+	api->engine_log("tick\n");
 	if (frame % 60 == 0)
-		api->engine_log("tick\n");
+		api->engine_log("1s\n");
 }
 
 // Keep this, this is so it knows it's a game.
 __attribute__((section(".header"), used))
 const game_header_t header = {
-	.signature = GAME_SIGNATURE,	.init = game_init,		// the init function
+	.signature = GAME_SIGNATURE,
+	.name = name,
+	.fps = 60,
+	.init = game_init,		// the init function
 	.update = game_update	// the update function
 };
 
