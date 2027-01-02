@@ -22,18 +22,23 @@ void on_down(void) {
 }
 
 void joyup_on_down(void) {
+	api->set_screen_color(api->rgb_to_display_color(0, 0, 0));
     api->engine_log("The JOYSTICK_UP went down!\n");
 }
-void joyup_on_up(void) {
-	api->engine_log("The JOYSTICK_UP went up!\n");
+void joyup_on_hold(void) {
+	api->set_rect_color(100, 100, 480-100, 320-100, api->rgb_to_display_color(255, 255, 255));
+	api->engine_log("The JOYSTICK_UP was held down!\n");
 }
 void joydown_on_down(void) {
+	api->set_screen_color(api->rgb_to_display_color(0, 0, 255));
     api->engine_log("The JOYSTICK_DOWN went down!\n");
 }
 void joyright_on_down(void) {
+	api->set_screen_color(api->rgb_to_display_color(255, 0, 0));
     api->engine_log("The JOYSTICK_RIGHT went down!\n");
 }
 void joyleft_on_down(void) {
+	api->set_screen_color(api->rgb_to_display_color(0, 255, 0));
     api->engine_log("The JOYSTICK_LEFT went down!\n");
 }
 
@@ -53,10 +58,12 @@ static void game_init(const api_t *a)
 	api->register_button_callback(BUTTON_PRESSED, BUTTON_A, on_down);
 
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_UP, joyup_on_down);
-	api->register_joystick_callback(JOYSTICK_RELEASED, JOYSTICK_UP, joyup_on_up);
+	api->register_joystick_callback(JOYSTICK_HELD, JOYSTICK_UP, joyup_on_hold);
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_DOWN, joydown_on_down);
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_RIGHT, joyright_on_down);
 	api->register_joystick_callback(JOYSTICK_PRESSED, JOYSTICK_LEFT, joyleft_on_down);
+
+	api->set_screen_color(api->rgb_to_display_color(0, 0, 0));
 }
 
 static void game_update()
